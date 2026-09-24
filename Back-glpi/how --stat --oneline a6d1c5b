@@ -1,0 +1,35 @@
+[33m3ef4f79[m Versão 2.0.0 -V
+ .env.properties.example                            |   9 [32m++[m
+ .gitignore                                         |   1 [32m+[m
+ README.md                                          |  76 [32m+++++++[m[31m-------[m
+ pom.xml                                            |  37 [32m++++++[m[31m-[m
+ .../miniglpi/config/AppDataSourceConfig.java       |  26 [32m+++[m[31m--[m
+ .../acrisson/miniglpi/config/DataInitializer.java  |  19 [32m+++[m[31m-[m
+ .../miniglpi/config/OcsDataSourceConfig.java       |  37 [32m++++[m[31m---[m
+ .../acrisson/miniglpi/config/SecurityConfig.java   |  63 [32m+++++++++[m[31m---[m
+ .../miniglpi/controller/AuthController.java        |   4 [32m+[m[31m-[m
+ .../miniglpi/controller/ChamadoController.java     |  21 [32m++++[m
+ .../miniglpi/controller/UsuarioController.java     |  16 [32m++[m[31m-[m
+ .../controller/WorkflowStoreController.java        |  27 [32m+++++[m
+ .../dto/AtualizarChamadoConteudoRequest.java       |  15 [32m+++[m
+ .../com/acrisson/miniglpi/dto/LoginRequest.java    |  11 [32m+[m[31m-[m
+ .../miniglpi/dto/WorkflowUsuarioResponse.java      |  24 [32m+++++[m
+ .../com/acrisson/miniglpi/exception/ApiError.java  |   6 [32m++[m
+ .../miniglpi/exception/GlobalExceptionHandler.java |  75 [32m++++++++++++++[m
+ .../exception/ResourceNotFoundException.java       |   7 [32m++[m
+ .../java/com/acrisson/miniglpi/model/Role.java     |   1 [31m-[m
+ .../java/com/acrisson/miniglpi/model/Usuario.java  |   7 [32m++[m
+ .../com/acrisson/miniglpi/model/WorkflowStore.java |  22 [32m++++[m
+ .../repository/WorkflowStoreRepository.java        |   7 [32m++[m
+ .../WorkflowInternalAuthenticationFilter.java      |  48 [32m+++++++++[m
+ .../acrisson/miniglpi/service/ChamadoService.java  |  38 [32m+++++++[m
+ .../com/acrisson/miniglpi/service/CrudService.java |  11 [32m+[m[31m-[m
+ .../miniglpi/service/EquipamentoService.java       |  15 [32m+[m[31m--[m
+ .../acrisson/miniglpi/service/OcsSyncService.java  |  67 [32m++[m[31m----------[m
+ .../acrisson/miniglpi/service/UsuarioService.java  |  44 [32m++++[m[31m----[m
+ .../miniglpi/service/WorkflowStoreService.java     |  50 [32m+++++++++[m
+ src/main/resources/application.properties          |  45 [32m++++[m[31m----[m
+ .../miniglpi/service/ChamadoServiceTest.java       | 113 [32m+++++++++++++++++++++[m
+ .../miniglpi/service/UsuarioServiceTest.java       |  74 [32m++++++++++++++[m
+ target/classes/application.properties              |  45 [32m++++[m[31m----[m
+ 33 files changed, 847 insertions(+), 214 deletions(-)

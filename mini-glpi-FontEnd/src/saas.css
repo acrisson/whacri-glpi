@@ -1,0 +1,541 @@
+/* Scoped public-facing SaaS design. Existing operational screens keep their layout. */
+.saas-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  font-weight: 750;
+  text-decoration: none;
+  color: inherit;
+}
+.saas-brand img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 12px;
+  padding: 4px;
+}
+.saas-brand-caption {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  margin-top: 3px;
+  color: #a8bec8;
+}
+.saas-login .login-story {
+  padding: clamp(32px, 4vw, 76px);
+  background:
+    radial-gradient(ellipse at 5% 100%, #23575b 0, transparent 65%), #142832;
+  overflow: hidden;
+  position: relative;
+}
+.saas-story-content {
+  max-width: 530px;
+  margin: auto 0;
+  padding: 50px 0 30px;
+}
+.saas-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #8ed3c9;
+  font-weight: 650;
+  margin-bottom: 22px;
+}
+.saas-story-content h1 {
+  font-size: clamp(32px, 3vw, 49px);
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  max-width: 510px;
+}
+.saas-story-description {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #c5d5dc;
+  margin-top: 22px;
+  max-width: 430px;
+}
+.saas-story-footer {
+  font-size: 11px;
+  color: #b2cbd3;
+}
+.saas-illustration {
+  height: 225px;
+  margin-top: 35px;
+  position: relative;
+  isolation: isolate;
+  max-width: 490px;
+}
+.saas-orbit {
+  position: absolute;
+  inset: 0 30px;
+  border: 1px solid #ffffff13;
+  border-radius: 50%;
+  transform: rotate(-20deg);
+  z-index: -1;
+}
+.saas-ticket-card,
+.saas-conversation-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  padding: 21px;
+  background: #fff;
+  color: #16323d;
+  border-radius: 15px;
+  box-shadow: 0 20px 35px #00101a20;
+}
+.saas-ticket-card {
+  width: 93%;
+  transform: rotate(-3deg);
+}
+.saas-ticket-card strong,
+.saas-conversation-card strong {
+  font-size: 14px;
+  display: block;
+  font-weight: 650;
+}
+.saas-ticket-card div span,
+.saas-conversation-card div span {
+  font-size: 11px;
+  display: block;
+  color: #587180;
+  margin-top: 5px;
+}
+.saas-card-icon {
+  background: #ddf4ed;
+  border-radius: 12px;
+  padding: 12px;
+  color: #28786a;
+}
+.saas-ticket-card > svg {
+  margin-left: auto;
+  color: #28786a;
+}
+.saas-thread {
+  position: absolute;
+  left: 65px;
+  top: 96px;
+  display: flex;
+  gap: 7px;
+  transform: rotate(90deg);
+}
+.saas-thread span {
+  width: 4px;
+  height: 4px;
+  background: #82c8b8;
+  border-radius: 50%;
+}
+.saas-conversation-card {
+  margin-left: 65px;
+  top: 26px;
+  background: #eaf5f2;
+  padding: 19px;
+  transform: rotate(2deg);
+}
+.saas-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #188573;
+  margin-left: auto;
+}
+.saas-workspace-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  position: relative;
+  top: 46px;
+  font-size: 10px;
+  color: #c5dadb;
+  margin-left: 24px;
+}
+.saas-login .login-panel {
+  background: #fff;
+  padding: 60px clamp(24px, 6vw, 100px);
+}
+.saas-login-form {
+  width: 100%;
+  max-width: 390px;
+}
+.saas-mobile-brand {
+  margin-bottom: 48px;
+}
+.saas-form-kicker {
+  color: #346b72;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 13px;
+}
+.saas-login-form h2,
+.saas-page h1 {
+  font-size: 34px;
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 1.17;
+  color: #172d38;
+}
+.saas-form-description {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #62727f;
+  margin: 15px 0 30px;
+}
+.saas-form {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  margin-top: 26px;
+}
+.saas-login .ui-input,
+.saas-page .ui-input {
+  border-radius: 9px;
+  background: #fbfcfc;
+  min-height: 47px;
+  border-color: #d6e0e3;
+}
+.saas-login .ui-input:focus,
+.saas-page .ui-input:focus {
+  border-color: #357c80;
+  background: #fff;
+}
+.saas-login .ui-button,
+.saas-page .ui-button {
+  background: #20636c;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.saas-login .ui-button:hover,
+.saas-page .ui-button:hover {
+  background: #164f58;
+}
+.saas-form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+.saas-form-options label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #526570;
+  min-height: 28px;
+  cursor: pointer;
+}
+.saas-form-options input {
+  width: 16px;
+  height: 16px;
+  accent-color: #20636c;
+}
+.saas-form-options a,
+.saas-signup-link a,
+.saas-general-login {
+  color: #20636c;
+  font-weight: 600;
+}
+.saas-signup-link {
+  font-size: 12px;
+  color: #62727f;
+  line-height: 1.8;
+  text-align: center;
+  margin-top: 30px;
+}
+.saas-signup-link a {
+  display: inline-block;
+  margin-left: 4px;
+}
+.saas-general-login {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  margin-top: 18px;
+  padding: 8px;
+}
+.saas-security-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid #e9eef0;
+  font-size: 10px;
+  color: #61717c;
+}
+.saas-page {
+  min-height: 100dvh;
+  background: #f7faf9;
+  padding-bottom: 60px;
+}
+.saas-page > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px clamp(20px, 5vw, 80px);
+  border-bottom: 1px solid #e2eae7;
+  background: #fff;
+}
+.saas-page nav {
+  display: flex;
+  gap: 24px;
+  font-size: 12px;
+  color: #20636c;
+}
+.saas-page nav a {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.saas-page-content {
+  max-width: 540px;
+  margin: 60px auto 0;
+  padding: 0 24px;
+}
+.saas-wide {
+  max-width: 1160px;
+}
+.saas-page h1 {
+  max-width: 700px;
+}
+.saas-marketing-banner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #e9f3ee;
+  border: 1px solid #d1e2d8;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 30px;
+  color: #205b58;
+  flex-wrap: wrap;
+}
+.saas-marketing-banner h2 {
+  font-size: 18px;
+  font-weight: 650;
+  margin-bottom: 5px;
+}
+.saas-marketing-banner p {
+  font-size: 13px;
+}
+.saas-marketing-banner a {
+  margin-left: auto;
+}
+.saas-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.saas-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.saas-plan-card,
+.saas-session-card {
+  padding: 24px;
+  border: 1px solid #dbe5e1;
+  background: white;
+  border-radius: 14px;
+  min-width: 0;
+}
+.saas-plan-card h2 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin: 12px 0;
+}
+.saas-plan-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #586c76;
+  overflow-wrap: anywhere;
+}
+.saas-plan-card ul {
+  margin: 28px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 12px;
+  color: #354f59;
+}
+.saas-plan-card li {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.saas-plan-card > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #20636c;
+  font-size: 13px;
+  font-weight: 600;
+  border-top: 1px solid #e8eeeb;
+  padding-top: 20px;
+}
+.saas-workspace-option {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 22px;
+  background: white;
+  border: 1px solid #d9e5df;
+  border-radius: 12px;
+  color: #20636c;
+  cursor: pointer;
+}
+.saas-workspace-option:hover {
+  border-color: #408a83;
+  background: #f1f8f5;
+}
+.saas-workspace-option span {
+  flex: 1;
+  min-width: 0;
+}
+.saas-workspace-option strong {
+  display: block;
+  color: #233f49;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.saas-workspace-option small {
+  display: block;
+  margin-top: 5px;
+  color: #5c717b;
+  font-size: 12px;
+}
+.saas-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #20636c;
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 36px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.saas-onboarding {
+  border: 1px solid #c9ded8;
+  background: #f1f8f4;
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+}
+.saas-onboarding-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.saas-onboarding h2 {
+  font-size: 16px;
+  font-weight: 650;
+  color: #224d4b;
+}
+.saas-onboarding-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.saas-onboarding-links button {
+  border: 1px solid #ccdcd5;
+  background: white;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  cursor: pointer;
+}
+@media (min-width: 1500px) {
+  .saas-login .login-story {
+    padding: 65px 9vw;
+  }
+  .saas-story-content {
+    max-width: 550px;
+  }
+  .saas-story-content h1 {
+    font-size: 49px;
+  }
+  .saas-illustration {
+    margin-top: 48px;
+    height: 265px;
+  }
+}
+@media (max-width: 1000px) {
+  .saas-plan-grid,
+  .saas-platform-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .saas-login .login-story {
+    padding: 32px;
+  }
+  .saas-story-content h1 {
+    font-size: 34px;
+  }
+  .saas-illustration {
+    transform: scale(0.9);
+    transform-origin: left center;
+  }
+  .saas-login .login-panel {
+    padding: 40px 28px;
+  }
+  .saas-story-content {
+    padding-top: 50px;
+  }
+  .saas-conversation-card {
+    margin-left: 25px;
+  }
+}
+@media (max-width: 767px) {
+  .saas-login .login-panel {
+    padding: 35px 24px;
+    min-height: 100dvh;
+  }
+  .saas-login-form {
+    max-width: 420px;
+  }
+  .saas-mobile-brand {
+    margin-bottom: 35px;
+  }
+  .saas-page-content {
+    margin-top: 36px;
+  }
+  .saas-page h1,
+  .saas-login-form h2 {
+    font-size: 30px;
+  }
+  .saas-page nav a:first-child {
+    display: none;
+  }
+  .saas-plan-grid,
+  .saas-platform-grid {
+    grid-template-columns: 1fr;
+  }
+  .saas-marketing-banner {
+    padding: 20px;
+  }
+  .saas-marketing-banner a {
+    margin-left: 0;
+  }
+  .saas-security-note {
+    margin-top: 30px;
+  }
+  .saas-onboarding-header {
+    flex-wrap: wrap;
+  }
+}

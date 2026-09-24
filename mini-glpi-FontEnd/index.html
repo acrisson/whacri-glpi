@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WHACRI</title>
+    <style>
+      #app-first-paint {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: grid;
+        place-items: center;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        color: #0f172a;
+        background: #f8fafc;
+      }
+      #app-first-paint > div { text-align: center; }
+      #app-first-paint strong { display: block; font-size: 18px; }
+      #app-first-paint span { display: block; margin-top: 7px; color: #64748b; font-size: 12px; }
+      #app-first-paint i {
+        display: block;
+        width: 30px;
+        height: 30px;
+        margin: 0 auto 16px;
+        border: 3px solid #bae6fd;
+        border-top-color: #0284c7;
+        border-radius: 50%;
+        animation: app-first-paint-spin .75s linear infinite;
+      }
+      @keyframes app-first-paint-spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <div id="app-first-paint" role="status" aria-live="polite">
+      <div>
+        <i aria-hidden="true"></i>
+        <strong>Abrindo o painel...</strong>
+        <span>Carregando os componentes da interface</span>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

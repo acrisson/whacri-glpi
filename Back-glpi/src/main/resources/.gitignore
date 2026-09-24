@@ -1,0 +1,18 @@
+# Java / Spring
+target/
+*.class
+*.jar
+*.war
+
+
+# Config local
+.env
+application-local.properties
+application-dev.properties
+
+# VS Code
+.vscode/
+
+# Sistema
+Thumbs.db
+.DS_Store

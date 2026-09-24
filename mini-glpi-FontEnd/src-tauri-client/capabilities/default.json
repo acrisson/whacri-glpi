@@ -1,0 +1,7 @@
+{
+  "identifier": "default",
+  "description": "Permissoes da tela local de configuracao do cliente",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}
+

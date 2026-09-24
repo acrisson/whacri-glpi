@@ -1,0 +1,24 @@
+[package]
+name = "whacri-glpi-client"
+version = "0.3.0"
+description = "Cliente de rede do Whacri GLPI"
+authors = ["Evehx Engenharia"]
+license = "Proprietary"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "app_client_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tauri = { version = "2.11.3", features = [] }
+tauri-plugin-single-instance = "2"
+ureq = { version = "2.12", features = ["json"] }
+

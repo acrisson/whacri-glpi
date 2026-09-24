@@ -1,0 +1,11 @@
+target/
+*.jar
+*.original
+node_modules/
+dist/
+build/
+.env
+.env.properties
+*.log
+data/
+.private/

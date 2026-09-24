@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WHACRI - Iniciando</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #f5f8fc;
+        color: #0f172a;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        padding: 28px;
+        background:
+          radial-gradient(circle at 12% 12%, rgba(14, 165, 233, .14), transparent 34%),
+          radial-gradient(circle at 88% 84%, rgba(37, 99, 235, .12), transparent 38%),
+          linear-gradient(145deg, #f8fbff 0%, #eef5fb 100%);
+      }
+
+      .shell {
+        width: min(600px, 100%);
+        padding: 38px 42px 34px;
+        border: 1px solid rgba(148, 163, 184, .25);
+        border-radius: 26px;
+        background: rgba(255, 255, 255, .94);
+        box-shadow: 0 28px 70px rgba(15, 23, 42, .13);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .brand-mark {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        overflow: hidden;
+        border-radius: 17px;
+        color: white;
+        background: linear-gradient(145deg, #0ea5e9, #2563eb);
+        box-shadow: 0 12px 25px rgba(37, 99, 235, .25);
+      }
+
+      .brand-mark::after {
+        content: "";
+        position: absolute;
+        inset: -22px;
+        border: 2px solid rgba(255,255,255,.28);
+        border-radius: 50%;
+        animation: orbit 2.8s linear infinite;
+      }
+
+      .brand-mark svg { position: relative; z-index: 1; }
+
+      .brand strong {
+        display: block;
+        font-size: 20px;
+        letter-spacing: .04em;
+      }
+
+      .brand span {
+        display: block;
+        margin-top: 3px;
+        color: #64748b;
+        font-size: 12px;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: #0284c7;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(23px, 4vw, 30px);
+        line-height: 1.2;
+      }
+
+      #startup-detail {
+        min-height: 42px;
+        margin: 10px 0 23px;
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .progress-track {
+        position: relative;
+        height: 9px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #e2e8f0;
+      }
+
+      #startup-progress {
+        width: 8%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #0284c7, #2563eb, #38bdf8);
+        background-size: 200% 100%;
+        box-shadow: 0 0 16px rgba(14, 165, 233, .4);
+        transition: width .55s ease;
+        animation: shimmer 1.8s linear infinite;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #94a3b8;
+        font-size: 11px;
+        font-weight: 700;
+        transition: color .3s ease;
+      }
+
+      .step-dot {
+        width: 9px;
+        height: 9px;
+        flex: 0 0 auto;
+        border: 2px solid #cbd5e1;
+        border-radius: 50%;
+        background: #fff;
+      }
+
+      .step.active { color: #0369a1; }
+      .step.active .step-dot {
+        border-color: #0284c7;
+        box-shadow: 0 0 0 4px rgba(14, 165, 233, .12);
+        animation: pulse 1.25s ease-in-out infinite;
+      }
+      .step.done { color: #047857; }
+      .step.done .step-dot { border-color: #10b981; background: #10b981; }
+
+      .notice {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 25px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        color: #475569;
+        background: #f8fafc;
+        font-size: 11px;
+        line-height: 1.45;
+      }
+
+      .spinner {
+        width: 15px;
+        height: 15px;
+        flex: 0 0 auto;
+        margin-top: 1px;
+        border: 2px solid #bae6fd;
+        border-top-color: #0284c7;
+        border-radius: 50%;
+        animation: spin .8s linear infinite;
+      }
+
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes orbit { to { transform: rotate(360deg); } }
+      @keyframes shimmer { to { background-position: -200% 0; } }
+      @keyframes pulse { 50% { transform: scale(1.14); } }
+
+      @media (max-width: 540px) {
+        body { padding: 16px; }
+        .shell { padding: 28px 24px; }
+        .steps { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M5 6.5h14M5 12h10M5 17.5h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="18" cy="17.5" r="2.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <strong>WHACRI</strong>
+          <span>Gestão de TI e equipamentos</span>
+        </div>
+      </div>
+
+      <p class="eyebrow">Inicializando o sistema</p>
+      <h1 id="startup-title">Preparando o ambiente...</h1>
+      <p id="startup-detail">Estamos verificando os componentes necessários para abrir o aplicativo com segurança.</p>
+
+      <div class="progress-track" role="progressbar" aria-label="Progresso da inicializacao" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8">
+        <div id="startup-progress"></div>
+      </div>
+
+      <div class="steps" aria-label="Etapas da inicializacao">
+        <div class="step active" data-stage="database"><span class="step-dot"></span>Banco de dados</div>
+        <div class="step" data-stage="services"><span class="step-dot"></span>Serviços do sistema</div>
+        <div class="step" data-stage="interface"><span class="step-dot"></span>Interface do aplicativo</div>
+      </div>
+
+      <div class="notice">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="startup-notice">Aguarde um momento. No primeiro acesso, a criação do banco de dados pode levar um pouco mais de tempo.</span>
+      </div>
+    </main>
+
+    <script>
+      const progressTrack = document.querySelector('.progress-track');
+      const progressBar = document.getElementById('startup-progress');
+      const title = document.getElementById('startup-title');
+      const detail = document.getElementById('startup-detail');
+      const notice = document.getElementById('startup-notice');
+      const steps = Array.from(document.querySelectorAll('.step'));
+
+      window.updateStartupStatus = (nextTitle, nextDetail, progress) => {
+        const safeProgress = Math.max(0, Math.min(Number(progress) || 0, 100));
+        title.textContent = nextTitle;
+        detail.textContent = nextDetail;
+        progressBar.style.width = `${safeProgress}%`;
+        progressTrack.setAttribute('aria-valuenow', String(safeProgress));
+
+        steps.forEach((step, index) => {
+          const limits = [45, 80, 101];
+          const starts = [0, 45, 80];
+          step.classList.toggle('done', safeProgress >= limits[index]);
+          step.classList.toggle('active', safeProgress >= starts[index] && safeProgress < limits[index]);
+        });
+
+        if (safeProgress >= 100) {
+          notice.textContent = 'Tudo pronto. Abrindo o WHACRI...';
+          document.querySelector('.spinner').style.borderTopColor = '#10b981';
+        }
+      };
+
+      window.setTimeout(() => {
+        if (Number(progressTrack.getAttribute('aria-valuenow')) < 100) {
+          notice.textContent = 'O sistema continua trabalhando. Bancos com mais dados podem precisar de alguns segundos adicionais.';
+        }
+      }, 30000);
+    </script>
+  </body>
+</html>

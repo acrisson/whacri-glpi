@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WHACRI Cliente</title>
+    <style>
+      :root { font-family: "Segoe UI", sans-serif; color: #0f2747; background: #eef4fb; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at top left, #ffffff 0, #eef4fb 52%, #dde9f7 100%); }
+      main { width: min(580px, 100%); background: #fff; border: 1px solid #d9e5f2; border-radius: 22px; padding: 38px; box-shadow: 0 22px 55px rgba(24, 66, 112, .14); }
+      .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+      .mark { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font-weight: 800; color: #fff; background: linear-gradient(135deg, #0b8ed8, #0866b2); box-shadow: 0 9px 20px rgba(11, 142, 216, .24); }
+      h1 { margin: 0; font-size: 24px; }
+      .subtitle { color: #61738a; margin: 4px 0 0; }
+      .status { display: flex; gap: 14px; align-items: center; padding: 18px; border-radius: 14px; background: #f3f7fb; color: #435870; margin: 18px 0 24px; }
+      .spinner { width: 26px; height: 26px; flex: 0 0 auto; border: 3px solid #cce2f4; border-top-color: #078bd3; border-radius: 50%; animation: spin .8s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      label { display: block; margin: 0 0 8px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+      input { width: 100%; padding: 14px 16px; border: 1px solid #cbd9e8; border-radius: 12px; font: inherit; color: #0f2747; outline: none; }
+      input:focus { border-color: #078bd3; box-shadow: 0 0 0 3px rgba(7, 139, 211, .12); }
+      button { width: 100%; margin-top: 16px; border: 0; border-radius: 12px; padding: 14px 18px; color: #fff; background: #078bd3; font: 700 15px "Segoe UI", sans-serif; cursor: pointer; box-shadow: 0 8px 18px rgba(7, 139, 211, .2); }
+      button:hover { background: #067cc0; }
+      button:disabled { cursor: wait; opacity: .65; }
+      .hint { color: #65778b; font-size: 13px; line-height: 1.55; margin: 14px 0 0; }
+      .error { color: #a51f2d; background: #fff1f2; border: 1px solid #ffd2d7; border-radius: 10px; padding: 11px 13px; margin: 14px 0 0; }
+      .version { color: #8a99aa; font-size: 12px; text-align: center; margin-top: 24px; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <div class="mark">W</div>
+        <div><h1>WHACRI Cliente</h1><p class="subtitle">Acesso seguro ao servidor da empresa</p></div>
+      </div>
+
+      <section id="loading">
+        <div class="status"><span class="spinner"></span><span id="loading-message">Procurando o servidor e verificando atualizacoes...</span></div>
+      </section>
+
+      <section id="setup" hidden>
+        <p id="setup-message" class="status">Informe o computador principal onde o WHACRI Servidor esta aberto.</p>
+        <form id="server-form">
+          <label for="server-address">IP ou nome do servidor</label>
+          <input id="server-address" autocomplete="off" spellcheck="false" placeholder="Exemplo: 192.168.1.10" />
+          <button id="connect-button" type="submit">Conectar ao servidor</button>
+        </form>
+        <p id="error" class="error" hidden></p>
+        <p class="hint">Este computador nao criara outro banco. Todos os usuarios acessarao os mesmos dados mantidos no servidor, pela porta fixa 55123.</p>
+      </section>
+
+      <section id="update" hidden>
+        <div class="status"><span>⬆</span><span id="update-message">Uma atualizacao esta disponivel.</span></div>
+        <button id="update-button" type="button">Baixar e instalar atualizacao</button>
+        <p id="update-error" class="error" hidden></p>
+        <p class="hint">O pacote sera baixado diretamente do WHACRI Servidor e conferido antes de abrir o instalador.</p>
+      </section>
+
+      <div id="version" class="version"></div>
+    </main>
+    <script>
+      const invoke = window.__TAURI__.core.invoke;
+      const loading = document.querySelector('#loading');
+      const setup = document.querySelector('#setup');
+      const update = document.querySelector('#update');
+      const address = document.querySelector('#server-address');
+      const errorBox = document.querySelector('#error');
+      const version = document.querySelector('#version');
+
+      const show = (section) => {
+        loading.hidden = section !== loading;
+        setup.hidden = section !== setup;
+        update.hidden = section !== update;
+      };
+
+      const applyState = (state) => {
+        version.textContent = `Cliente versao ${state.currentVersion}`;
+        if (state.status === 'ready') {
+          document.querySelector('#loading-message').textContent = 'Servidor conectado. Abrindo o sistema...';
+          show(loading);
+          window.location.replace(state.serverUrl);
+          return;
+        }
+        if (state.status === 'update') {
+          document.querySelector('#update-message').textContent = `Nova versao ${state.availableVersion} disponivel (instalada: ${state.currentVersion}).`;
+          show(update);
+          return;
+        }
+        document.querySelector('#setup-message').textContent = state.message;
+        address.value = state.serverUrl || '';
+        show(setup);
+      };
+
+      document.querySelector('#server-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const button = document.querySelector('#connect-button');
+        button.disabled = true;
+        button.textContent = 'Testando conexao...';
+        errorBox.hidden = true;
+        try {
+          applyState(await invoke('configure_server', { address: address.value }));
+        } catch (error) {
+          errorBox.textContent = String(error);
+          errorBox.hidden = false;
+        } finally {
+          button.disabled = false;
+          button.textContent = 'Conectar ao servidor';
+        }
+      });
+
+      document.querySelector('#update-button').addEventListener('click', async () => {
+        const button = document.querySelector('#update-button');
+        const errorBox = document.querySelector('#update-error');
+        button.disabled = true;
+        button.textContent = 'Baixando e verificando...';
+        errorBox.hidden = true;
+        try {
+          await invoke('install_client_update');
+        } catch (error) {
+          errorBox.textContent = String(error);
+          errorBox.hidden = false;
+          button.disabled = false;
+          button.textContent = 'Tentar atualizar novamente';
+        }
+      });
+
+      invoke('client_startup').then(applyState).catch((error) => {
+        applyState({ status: 'setup', message: String(error), currentVersion: '0.3.0' });
+      });
+    </script>
+  </body>
+</html>
