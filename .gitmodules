@@ -1,0 +1,6 @@
+[submodule "Back-glpi"]
+	path = Back-glpi
+	url = https://github.com/acrisson/back-glpi.git
+[submodule "mini-glpi-FontEnd"]
+	path = mini-glpi-FontEnd
+	url = https://github.com/acrisson/mini-glpi-fontend.git
